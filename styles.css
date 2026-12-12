@@ -61,3 +61,30 @@
 
 h1,h2,h3,.button,.photo-label,.footer-brand{font-family:'Lilita One',sans-serif;font-weight:400;letter-spacing:normal}
 h1,h2,h3{line-height:1.12}
+
+/* Option A: unchanged house artwork with a crisp horizontal wordmark. */
+.brand{text-decoration:none;max-width:100%}
+.brand-lockup{display:flex;align-items:center;gap:9px;background:#fff;padding:10px 12px;border-radius:6px;color:#073b80}
+.brand-mark{display:block;width:100px;height:50px;flex-shrink:0;overflow:hidden}
+.brand-wordmark{display:flex;flex-direction:column;white-space:nowrap;line-height:1.05}
+.brand-name{font-family:'Lilita One',sans-serif;font-size:30px;font-weight:400;letter-spacing:normal}
+.brand-service{font-family:Nunito,sans-serif;font-size:14px;font-weight:900;line-height:1.35;margin-top:3px}
+@media(max-width:1100px){
+ .header .nav-wrap{min-height:96px;flex-wrap:wrap;position:relative;gap:0}
+ .header .nav-contact{margin-left:auto;margin-right:22px}
+ .header .nav-contact .phone{display:none}
+ .header .menu-toggle{display:flex;align-items:center;gap:8px;background:none;border:0;color:white;font-size:.85rem;padding:12px 0;order:2}
+ .header nav{display:none;order:3;flex-basis:100%;flex-direction:column;gap:0;padding:8px 0 22px}
+ .header nav.open{display:flex}
+ .header nav a{padding:12px 0;border-top:1px solid #ffffff25}
+}
+@media(max-width:560px){
+ .header .brand{flex-basis:100%;display:flex;justify-content:center;padding-block:12px}
+ .brand-lockup{gap:8px;padding:9px 12px}
+ .brand-mark{width:90px;height:45px}
+ .brand-name{font-size:29px}
+ .brand-service{font-size:13px}
+ .header .nav-contact{order:1;margin:0 auto 10px 0}
+ .header .menu-toggle{margin-bottom:10px;min-width:44px;min-height:44px;justify-content:center}
+ .header .nav-contact .button{min-height:44px;font-size:.8rem;padding:10px 18px}
+}
