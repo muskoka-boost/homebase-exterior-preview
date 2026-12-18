@@ -112,3 +112,10 @@ h1,h2,h3{line-height:1.12}
 .service-map .map-home-label{color:var(--blue);font-size:14px}.service-map .map-region-label{background:#eef7f2ed;color:var(--green-action);box-shadow:none;font-size:12px;letter-spacing:.06em}
 .service-map .map-region-label:before{display:none}
 .homebase-map-pin{background:transparent;border:0}.homebase-map-pin span{display:block;width:24px;height:24px;background:var(--blue);border:4px solid white;border-radius:50%;box-shadow:0 0 0 5px #3e61aa30,0 3px 10px #152e5833}
+
+/* Keep mobile hero actions focused on getting a quote or calling. */
+.hero-actions>.hero-phone{display:none}
+@media(max-width:1100px){
+ .hero-actions>.hero-services{display:none}
+ .hero-actions>.hero-phone{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;font-size:.88rem;color:var(--navy)}
+}
