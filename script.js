@@ -91,3 +91,38 @@ if(form){
   }finally{submit.disabled=false;submit.textContent='Request my free quote';feedback.focus();}
  });
 }
+
+// Load map tiles only when the service region is close to view.
+document.addEventListener('DOMContentLoaded',()=>{
+ const canvas=document.querySelector('#service-region-map');
+ if(!canvas)return;
+ const status=document.querySelector('.service-map-status');
+ let started=false;
+ function startMap(){
+  if(started)return;started=true;
+  const L=window.L;
+  if(!L){status.textContent='Explore the area using the larger map link below.';return;}
+  status.textContent='Loading the map…';
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const map=L.map(canvas,{scrollWheelZoom:false,zoomControl:false,minZoom:6,maxZoom:14,zoomAnimation:!reduced,fadeAnimation:!reduced,markerZoomAnimation:!reduced});
+  L.control.zoom({position:'topright'}).addTo(map);
+  map.attributionControl.setPrefix('<a href="https://leafletjs.com/" target="_blank" rel="noopener noreferrer">Leaflet</a>');
+  const tiles=L.tileLayer(canvas.dataset.tiles,{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors'});
+  tiles.once('tileload',()=>{status.hidden=true;});
+  tiles.on('tileerror',()=>{status.hidden=false;status.textContent='Map not loading? Use the larger map link below.';});
+  tiles.addTo(map);
+  const pin=L.divIcon({className:'homebase-map-pin',html:'<span></span>',iconSize:[24,24],iconAnchor:[12,12]});
+  L.marker([44.3894,-79.6903],{icon:pin,title:'Barrie — our home community',alt:'Barrie — our home community'}).addTo(map)
+   .bindTooltip('Barrie',{permanent:true,direction:'right',offset:[14,0],className:'map-home-label'})
+   .bindPopup('<strong>Barrie</strong><br>Our home community. Contact HomeBase to confirm your property’s coverage.');
+  // Regional labels provide context; they do not draw an unverified service boundary.
+  L.tooltip({permanent:true,direction:'center',className:'map-region-label',opacity:1}).setLatLng([44.62,-79.98]).setContent('SIMCOE COUNTY').addTo(map);
+  L.tooltip({permanent:true,direction:'center',className:'map-region-label',opacity:1}).setLatLng([45.14,-79.43]).setContent('MUSKOKA').addTo(map);
+  map.fitBounds([[44.18,-80.05],[45.38,-79.0]],{padding:[20,20],animate:false});
+  if('ResizeObserver' in window)new ResizeObserver(()=>map.invalidateSize({pan:false})).observe(canvas);
+ }
+ if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){observer.disconnect();startMap();}},{rootMargin:'100px'});
+  observer.observe(canvas);
+ }else startMap();
+},{once:true});
