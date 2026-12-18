@@ -119,3 +119,77 @@ h1,h2,h3{line-height:1.12}
  .hero-actions>.hero-services{display:none}
  .hero-actions>.hero-phone{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;font-size:.88rem;color:var(--navy)}
 }
+
+/* A slim shared header and a service-first opening, designed from phones up. */
+.announcement{display:none}
+.header .nav-wrap{min-height:76px;gap:20px}
+.header .brand-lockup{padding:6px 9px;gap:7px}
+.header .brand-mark{width:70px;height:35px}
+.header .brand-name{font-size:25px}
+.header .brand-service{font-size:11px;margin-top:2px}
+.hero-service-first{min-height:640px}
+.hero-service-first .hero-copy{padding-top:38px;padding-bottom:38px}
+.hero-service-first h1{font-size:clamp(2.6rem,3.6vw,3.8rem);margin-bottom:14px}
+.hero-service-first h1 br{display:block}
+.hero-service-first .intro{font-size:1rem;line-height:1.5;margin-bottom:22px;max-width:440px}
+.service-shortcuts{margin-bottom:24px}
+.service-shortcuts h2{font-family:Nunito,sans-serif;font-size:.95rem;line-height:1.4;font-weight:900;margin-bottom:10px}
+.service-shortcut-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.service-shortcut-grid a{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:48px;padding:10px 12px;border:1px solid #ccdfd5;border-radius:6px;background:var(--green-soft);color:var(--navy);font-size:.84rem;line-height:1.3;text-decoration:none}
+.service-shortcut-grid a:after{content:'\203A';font-family:Arial,sans-serif;font-size:1.2rem;color:var(--green-action)}
+.service-shortcut-grid a:last-child{grid-column:1/-1}
+.service-shortcut-grid a:hover{background:#deeee5;border-color:var(--green-action)}
+.hero-service-first .hero-actions{flex-direction:row;align-items:center;gap:16px}
+.hero-service-first .hero-actions>.hero-phone{display:inline-flex;align-items:center;min-height:44px;font-size:.85rem;white-space:nowrap}
+.hero-service-first .hero-note{margin-top:12px;max-width:none}
+@media(min-width:1250px){
+ .service-shortcut-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .service-shortcut-grid a:last-child{grid-column:auto}
+ .service-shortcut-grid a{font-size:.8rem}
+}
+@media(max-width:1100px){
+ .header .nav-wrap{min-height:68px;gap:0}
+ .header .nav-contact{margin-right:20px}
+}
+@media(max-width:900px){
+ .hero-service-first{grid-template-columns:1fr;min-height:0}
+ .hero-service-first .hero-copy{width:min(640px,calc(100% - 40px));margin-inline:auto;padding:26px 0}
+ .hero-service-first .hero-visual{width:min(640px,calc(100% - 40px));margin:0 auto 28px;min-height:0;aspect-ratio:16/9;border-radius:10px}
+ .hero-service-first h1{font-size:2.8rem}
+ .hero-service-first .intro{max-width:none}
+ .service-shortcut-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .service-shortcut-grid a:last-child{grid-column:auto}
+}
+@media(max-width:560px){
+ .header .nav-wrap{min-height:60px;gap:0}
+ .header .brand{flex-basis:auto;display:block;padding:0}
+ .header .brand-lockup{padding:5px 7px;gap:5px;border-radius:4px}
+ .header .brand-mark{width:60px;height:30px}
+ .header .brand-name{font-size:23px}
+ .header .brand-service{font-size:10px;margin-top:1px}
+ .header .nav-contact{display:none}
+ .header .menu-toggle{margin:0 0 0 auto;padding:10px 0 10px 12px;min-height:44px;font-size:.75rem}
+ .header nav{padding-bottom:12px}
+ .hero-service-first .hero-copy{padding:20px 0 22px}
+ .hero-service-first h1{font-size:2.3rem;line-height:1.05;margin-bottom:10px}
+ .hero-service-first .intro{font-size:.83rem;line-height:1.45;margin-bottom:16px}
+ .service-shortcuts{margin-bottom:18px}
+ .service-shortcuts h2{font-size:.88rem;margin-bottom:8px}
+ .service-shortcut-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .service-shortcut-grid a{min-height:44px;padding:9px 10px;font-size:.79rem}
+ .service-shortcut-grid a:last-child{grid-column:1/-1}
+ .hero-service-first .hero-actions{flex-direction:row;gap:14px;flex-wrap:wrap}
+ .hero-service-first .hero-actions .button{min-height:46px;padding:10px 16px;font-size:.85rem}
+ .hero-service-first .hero-actions>.hero-phone{font-size:.8rem}
+ .hero-service-first .hero-note{font-size:.72rem;margin-top:10px}
+}
+@media(max-width:360px){
+ .header .menu-toggle{font-size:.75rem;gap:6px}
+ .hero-service-first .hero-copy{padding-top:14px}
+ .hero-service-first h1{font-size:2rem}
+ .hero-service-first .intro{font-size:.78rem;margin-bottom:12px}
+ .service-shortcut-grid a{font-size:.75rem;padding-inline:9px}
+ .hero-service-first .hero-actions{gap:8px}
+ .hero-service-first .hero-actions .button{font-size:.79rem;padding-inline:12px}
+ .hero-service-first .hero-actions>.hero-phone{font-size:.76rem}
+}
