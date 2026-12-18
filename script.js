@@ -11,7 +11,7 @@ if(heroVideo){
  const videoToggle=document.querySelector('#hero-video-toggle');
  const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
  let manuallyPaused=false;
- let inView=true;
+ let inView=!('IntersectionObserver' in window);
  heroVideo.muted=true;
  function updateVideoButton(){
   videoToggle.textContent=heroVideo.paused?'Play video':'Pause video';
@@ -126,3 +126,19 @@ document.addEventListener('DOMContentLoaded',()=>{
   observer.observe(canvas);
  }else startMap();
 },{once:true});
+
+// Keep contact actions within reach after the opening has scrolled away.
+const contactDock=document.querySelector('.mobile-contact-dock');
+if(contactDock&&'IntersectionObserver' in window){
+ const primaryAction=document.querySelector('.hero-actions')||document.querySelector('.service-hero .button')||document.querySelector('main h1');
+ const siteFooter=document.querySelector('footer');
+ let openingPassed=false;
+ let footerVisible=false;
+ function updateContactDock(){contactDock.hidden=!openingPassed||footerVisible;}
+ if(primaryAction){
+  new IntersectionObserver(entries=>{openingPassed=entries[0].boundingClientRect.bottom<0;updateContactDock();},{threshold:0}).observe(primaryAction);
+ }
+ if(siteFooter){
+  new IntersectionObserver(entries=>{footerVisible=entries[0].isIntersecting;updateContactDock();},{threshold:0}).observe(siteFooter);
+ }
+}
